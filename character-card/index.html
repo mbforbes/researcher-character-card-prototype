@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Card</title>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
+
+    <!-- Card Wrapper -->
+    <div class="relative w-full max-w-[850px] mt-24 mb-12">
+      
+      <!-- Banner (Overlaid) -->
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-[400px] h-[100px] bg-banner-curtain pointer-events-none max-w-[95vw]">
+        <span class="text-white text-xl sm:text-3xl font-bold text-shadow-md mt-[-8px] whitespace-nowrap">The Incrementalist</span>
+      </div>
+
+      <!-- Card Content with 9-Slice Background -->
+      <div class="bg-slice-panel-brown w-full flex flex-col sm:flex-row items-stretch relative z-10 pt-8 sm:pt-10 pb-3">
+        
+        <!-- Texture Overlay (Content Area) -->
+        <div class="absolute inset-0 bg-texture-weathered opacity-10 pointer-events-none mix-blend-multiply z-0"></div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 flex flex-col sm:flex-row w-full h-full">
+
+            <!-- Left: Character Stage -->
+            <div class="w-full sm:w-[260px] flex-shrink-0 flex items-center justify-center p-3 order-1 sm:order-none">
+            <div class="relative w-64 h-64 flex items-center justify-center">
+                <!-- Character Canvas Container -->
+                <div class="absolute inset-0 flex items-center justify-center z-0">
+                    <div id="card-character-stage" class="relative w-[210px] h-[210px] rounded-full overflow-hidden translate-y-[-2px]"></div>
+                </div>
+                <!-- Visual Frame -->
+                <div class="absolute inset-0 bg-round-damaged-brown z-10 pointer-events-none"></div>
+            </div>
+            </div>
+
+            <!-- Right: Content -->
+            <div class="flex-grow flex flex-col px-4 pb-3 text-brown order-2 sm:order-none">
+            
+            <!-- Key Phrase -->
+            <div class="text-base sm:text-xl font-bold text-center mb-1 leading-tight text-shadow-sm mt-2">
+                publishes small innovations to existing tasks and methods to improve performance in some setting
+            </div>
+
+            <!-- Compare To -->
+            <div class="text-sm sm:text-base italic opacity-70 text-center mb-5 text-[#8B5E34]">
+                compare to: the obtuse
+            </div>
+
+            <!-- Pros/Cons Grid -->
+            <div class="flex flex-col gap-5">
+                <!-- Pros -->
+                <div class="flex items-start gap-3">
+                    <!-- Icon: Adjusted to mt-4 to align with text after label gap reduction -->
+                    <img src="/assets/ui-vector/progress_green_small.svg" class="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-4 sm:mt-4" alt="Pro" />
+                    
+                    <!-- Text Column -->
+                    <div class="flex flex-col">
+                        <h3 class="text-[10px] sm:text-xs font-bold opacity-70 mb-0 leading-none tracking-wide text-[#8B5E34]">PROS</h3>
+                        <span class="text-sm sm:text-lg font-medium leading-snug">
+                            understands the SOTA very well, helps us find the ceiling in established techniques, can write textbooks
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cons -->
+                <div class="flex items-start gap-3">
+                    <img src="/assets/ui-vector/progress_red_small.svg" class="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-4 sm:mt-4" alt="Con" />
+                    
+                    <div class="flex flex-col">
+                        <h3 class="text-[10px] sm:text-xs font-bold opacity-70 mb-0 leading-none tracking-wide text-[#8B5E34]">CONS</h3>
+                        <span class="text-sm sm:text-lg font-medium leading-snug">
+                            genuinely new innovations unlikely, clings to field paradigms after they’ve expired
+                        </span>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Legacy Controls -->
+    <div id="legacy-controls" class="w-full max-w-xl bg-white p-4 rounded-lg shadow-md border border-gray-200 flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-2 text-sm font-mono text-gray-600">
+        <div><strong>Current:</strong> <span id="status-current">None</span></div>
+        <div><strong>State:</strong> <span id="status-state">Idle</span></div>
+        <div><strong>Time:</strong> <span id="status-time">0.00s</span></div>
+        <div><strong>Speed:</strong> <span id="status-speed">1.0x</span></div>
+      </div>
+      
+      <div class="text-sm">
+          <strong>Behavior Weights:</strong>
+          <ul id="weights-list" class="flex flex-wrap gap-2 mt-1"></ul>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="sequence-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-md transition-colors">
+            Play Friendly Sequence
+        </button>
+        <div id="anim-buttons" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
